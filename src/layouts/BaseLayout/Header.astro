@@ -15,6 +15,7 @@ const navItems = [
   { href: `${baseUrl}cansat`, label: "CanSat" },
   { href: `${baseUrl}sponsors`, label: "Sponsors" },
   { href: `${baseUrl}news`, label: "News" },
+  { href: `${baseUrl}recruit`, label: "Recruit" },
 ];
 ---
 
@@ -43,7 +44,7 @@ const navItems = [
       </a>
 
       <!-- Desktop -->
-      <div class="md:flex hidden space-x-16 font-bold">
+      <div class="md:flex hidden space-x-8 lg:space-x-16 font-bold">
         {
           navItems.map((item) => (
             <a href={item.href} class="nav-link">

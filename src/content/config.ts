@@ -39,7 +39,57 @@ const sponsorsCollection = defineCollection({
     }),
 });
 
+const recruitCollection = defineCollection({
+  type: "data",
+  schema: z.object({
+    // ヒーロー画像に重ねるキャッチコピー
+    catchcopy: z.string(),
+    // 冒頭のメッセージ
+    message: z.string(),
+    // 募集職種（班）
+    jobs: z.array(
+      z.object({
+        name: z.string(),
+        english: z.string(),
+        summary: z.string(),
+        tasks: z.array(z.string()),
+        skills: z.array(z.string()),
+        fit: z.string(),
+      }),
+    ),
+    // 求める人物像
+    wanted: z.array(z.object({ title: z.string(), description: z.string() })),
+    // 募集要項
+    requirements: z.array(z.object({ label: z.string(), value: z.string() })),
+    // 入部までの流れ
+    flow: z.array(z.object({ title: z.string(), description: z.string() })),
+    // 1年の流れ
+    schedule: z.array(
+      z.object({
+        month: z.string(),
+        title: z.string(),
+        description: z.string(),
+      }),
+    ),
+    // メンバーの声。空なら表示しない
+    voices: z
+      .array(
+        z.object({
+          name: z.string(),
+          grade: z.number(),
+          department: z.string(),
+          major: z.string().optional(),
+          comment: z.string(),
+        }),
+      )
+      .default([]),
+    // よくある質問
+    faq: z.array(z.object({ question: z.string(), answer: z.string() })),
+  }),
+});
+
 export const collections = {
   about: aboutCollection,
   sponsors: sponsorsCollection,
+  recruit: recruitCollection,
 };
