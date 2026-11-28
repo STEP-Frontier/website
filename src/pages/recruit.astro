@@ -1,0 +1,244 @@
+---
+import { getEntry } from "astro:content";
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import BaseLayout from "../layouts/BaseLayout/index.astro";
+import Hero from "../components/Hero.astro";
+import AnimatedSection from "../components/AnimatedSection.astro";
+
+import heroImage from "../assets/about/team-photo-1.jpg";
+import structureImage from "../assets/about/structure.jpg";
+import avionicsImage from "../assets/about/avionics.jpg";
+import engineImage from "../assets/about/engine.jpg";
+import eiseiImage from "../assets/about/eisei.jpg";
+
+const baseUrl = import.meta.env.BASE_URL;
+const { intro, points, schedule, faq } = (await getEntry("recruit", "data"))
+  .data;
+
+const departments = [
+  {
+    name: "機体班",
+    description: "ロケット本体と分離機構の設計・製作、飛翔シミュレーション",
+    image: structureImage,
+  },
+  {
+    name: "電装班",
+    description: "ロケットを管理する回路や、地上燃焼試験用の回路の製作",
+    image: avionicsImage,
+  },
+  {
+    name: "エンジン班",
+    description: "ハイブリッドエンジンの管理と、打ち上げ時の地上支援装置の運用",
+    image: engineImage,
+  },
+  {
+    name: "衛星班",
+    description: "模擬人工衛星CanSatの製作と、各種コンテストへの出場",
+    image: eiseiImage,
+  },
+];
+
+const contacts = [
+  {
+    label: "X で DM",
+    handle: "@Tsukuba_STEP",
+    href: "https://x.com/Tsukuba_STEP",
+    icon: "fa6-brands:x-twitter",
+  },
+  {
+    label: "Instagram で DM",
+    handle: "@tsukuba_step",
+    href: "https://www.instagram.com/tsukuba_step",
+    icon: "fa6-brands:instagram",
+  },
+  {
+    label: "メールで連絡",
+    handle: "step@stb.tsukuba.ac.jp",
+    href: "mailto:step@stb.tsukuba.ac.jp",
+    icon: "fa:envelope",
+  },
+];
+
+const heading = "text-2xl sm:text-3xl md:text-4xl font-bold text-white";
+const body = "text-sm sm:text-base md:text-lg text-gray-300";
+---
+
+<BaseLayout
+  title="RECRUIT | 筑波大学宇宙技術プロジェクト"
+  ogTitle="新メンバー募集 | 筑波大学宇宙技術プロジェクト"
+  description="筑波大学宇宙技術プロジェクトSTEPでは、一緒にロケットやCanSatをつくる新しいメンバーを募集しています。学類・学年・経験は問いません。"
+>
+  <Hero
+    image={heroImage}
+    hero_title="JOIN US"
+    subtitle="一緒に宇宙を目指す仲間を募集しています"
+    black_opacity={0.5}
+  />
+
+  <!-- 呼びかけ -->
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 md:px-16 py-20 text-center">
+    <AnimatedSection>
+      <h2 class:list={[heading, "mb-6"]}>新メンバー募集</h2>
+      <p class:list={[body, "whitespace-pre-line"]}>{intro}</p>
+      <a
+        href="#apply"
+        class="inline-block mt-8 px-8 py-3 rounded-full bg-blue-700 text-white font-bold transition hover:bg-blue-600"
+      >
+        入部・見学の連絡先を見る
+      </a>
+    </AnimatedSection>
+  </section>
+
+  <!-- STEPで得られること -->
+  <section class="max-w-7xl mx-auto px-6 sm:px-8 md:px-16 py-20">
+    <AnimatedSection>
+      <h2 class:list={[heading, "text-center mb-10"]}>STEPで得られること</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          points.map((point, index) => (
+            <div class="p-6 rounded-lg border border-gray-800 bg-gray-900/60">
+              <p class="text-blue-400 font-bold text-sm mb-2">
+                {String(index + 1).padStart(2, "0")}
+              </p>
+              <h3 class="text-lg sm:text-xl font-bold text-white mb-3">
+                {point.title}
+              </h3>
+              <p class="text-sm sm:text-base text-gray-300">
+                {point.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </AnimatedSection>
+  </section>
+
+  <!-- 班の紹介 -->
+  <section class="max-w-7xl mx-auto px-6 sm:px-8 md:px-16 py-20">
+    <AnimatedSection>
+      <h2 class:list={[heading, "text-center mb-4"]}>4つの班</h2>
+      <p class:list={[body, "text-center mb-10"]}>
+        入部後はいずれかの班に所属して活動します。
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {
+          departments.map((dept) => (
+            <div class="rounded-lg overflow-hidden bg-gray-900/60 border border-gray-800">
+              <Image
+                src={dept.image}
+                alt={dept.name}
+                class="w-full h-48 object-cover"
+                widths={[400, 600]}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
+              <div class="p-5">
+                <h3 class="text-lg font-bold text-white mb-2">{dept.name}</h3>
+                <p class="text-sm text-gray-300">{dept.description}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <p class="text-center mt-8">
+        <a
+          href={`${baseUrl}about`}
+          class="text-gray-400 underline underline-offset-4 hover:text-white transition"
+        >
+          STEPについてもっと詳しく
+        </a>
+      </p>
+    </AnimatedSection>
+  </section>
+
+  <!-- 1年の流れ -->
+  <section class="max-w-4xl mx-auto px-6 sm:px-8 md:px-16 py-20">
+    <AnimatedSection>
+      <h2 class:list={[heading, "text-center mb-10"]}>1年の流れ</h2>
+      <ol class="relative border-l border-gray-700 ml-3">
+        {
+          schedule.map((item) => (
+            <li class="mb-10 ml-6 last:mb-0">
+              <span class="absolute -left-[7px] mt-1.5 w-3.5 h-3.5 rounded-full bg-blue-600 ring-4 ring-black" />
+              <p class="text-blue-400 font-bold text-sm">{item.month}</p>
+              <h3 class="text-lg sm:text-xl font-bold text-white mt-1">
+                {item.title}
+              </h3>
+              <p class="text-sm sm:text-base text-gray-300 mt-1">
+                {item.description}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </AnimatedSection>
+  </section>
+
+  <!-- よくある質問 -->
+  <section class="max-w-4xl mx-auto px-6 sm:px-8 md:px-16 py-20">
+    <AnimatedSection>
+      <h2 class:list={[heading, "text-center mb-10"]}>よくある質問</h2>
+      <div class="space-y-4">
+        {
+          faq.map((item) => (
+            <details class="faq group rounded-lg border border-gray-800 bg-gray-900/60">
+              <summary class="flex justify-between items-center gap-4 cursor-pointer p-5 font-bold text-white">
+                <span>Q. {item.question}</span>
+                <span class="text-gray-400 transition group-open:rotate-45 text-2xl leading-none">
+                  +
+                </span>
+              </summary>
+              <p class="px-5 pb-5 text-sm sm:text-base text-gray-300">
+                {item.answer}
+              </p>
+            </details>
+          ))
+        }
+      </div>
+    </AnimatedSection>
+  </section>
+
+  <!-- 連絡先 -->
+  <section
+    id="apply"
+    class="max-w-4xl mx-auto px-6 sm:px-8 md:px-16 py-20 scroll-mt-24"
+  >
+    <AnimatedSection>
+      <h2 class:list={[heading, "text-center mb-4"]}>入部・見学のご連絡</h2>
+      <p class:list={[body, "text-center mb-10"]}>
+        入部の希望や見学、ご質問は、以下のいずれかからお気軽にどうぞ。
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {
+          contacts.map((contact) => (
+            <a
+              href={contact.href}
+              target={contact.href.startsWith("http") ? "_blank" : undefined}
+              rel={
+                contact.href.startsWith("http")
+                  ? "noopener noreferrer"
+                  : undefined
+              }
+              class="flex flex-col items-center gap-2 p-6 rounded-lg border border-gray-700 text-white transition hover:border-blue-600 hover:bg-blue-950/40"
+            >
+              <Icon name={contact.icon} class="text-3xl" />
+              <span class="font-bold">{contact.label}</span>
+              <span class="text-xs sm:text-sm text-gray-400 break-all">
+                {contact.handle}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </AnimatedSection>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary {
+    list-style: none;
+  }
+</style>

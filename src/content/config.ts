@@ -39,7 +39,28 @@ const sponsorsCollection = defineCollection({
     }),
 });
 
+const recruitCollection = defineCollection({
+  type: "data",
+  schema: z.object({
+    // ページ冒頭の呼びかけ文
+    intro: z.string(),
+    // 「STEPで得られること」のカード
+    points: z.array(z.object({ title: z.string(), description: z.string() })),
+    // 1年の流れ
+    schedule: z.array(
+      z.object({
+        month: z.string(),
+        title: z.string(),
+        description: z.string(),
+      }),
+    ),
+    // よくある質問
+    faq: z.array(z.object({ question: z.string(), answer: z.string() })),
+  }),
+});
+
 export const collections = {
   about: aboutCollection,
   sponsors: sponsorsCollection,
+  recruit: recruitCollection,
 };
