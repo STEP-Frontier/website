@@ -1,6 +1,5 @@
 # 新メンバー募集ページ（/recruit）の文章
 # 年度が変わったら message・requirements・schedule・faq を見直してください
-# メンバー数などの数字は src/content/about/data.yaml から自動で計算されます
 
 catchcopy: 学生の手で、宇宙開発を
 
